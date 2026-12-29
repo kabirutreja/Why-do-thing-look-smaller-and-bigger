@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Why do far things look smaller?</title>
+    <style>
+        body
+        {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 16px;
+            font-family: Georgia, serif;
+            font-size: 20px;
+            line-height: 1.6;
+        }
+        #box
+        {
+            width: 200px;
+            height: 200px;
+            background: orange;
+            border: 2px solid brown;
+            box-sizing: border-box;
+        }
+        .bar
+        {
+            height: 30px;
+            background: brown;
+            border-radius: 15px;
+        }
+    </style>
+  </head>
+  <body>
+    <h1>Why do far things look smaller?</h1>
+    <p>Stand on a long road and look ahead. The farthest one looks like a thin stick.</p>
+    <p>But think for a while: All the poles are of same height. So what exactly changed?</p>
+    <p>The pole didn't descaled but only the <b>distance</b> from you changed.</p>
+    <p>Before we find out why, make a guess. If a box moves twice as far away, how big will it look? Let's find out.</p>
+    <h2>Try it</h2>
+    <p>This slider moves a box away from you, 1 is near and 10 is far.</p>
+    <!--simple maths slider-->
+
+    <input type="range" id="distance" min="1" max="10" value="1">
+    <p>Distance: <span id="distanceLabel">1</span></p>
+    <p>Height on screen: <span id="heightLabel">200</span> pixels</p>
+    <div id="box"></div>
+    <p>Did you notice? The first step away changes the size a lot while the last step barely changes it(22 to 20 px).</p>
+    <p>Near box (distance 1):</p>
+    <div class="bar" style="width: 200px"></div>
+    <p>Your box:</p>
+    <div class="bar" id="farBar" style="width: 200px"></div>
+    <h2 id="verdict">Both look the same size, right.</h2>
+    <script>
+        const slider = document.getElementById("distance");
+        const distanceLabel = document.getElementById("distanceLabel");
+        const heightLabel = document.getElementById("heightLabel");
+        const box = document.getElementById("box");
+        const farBar = document.getElementById("farBar");
+        const verdict = document.getElementById("verdict");
+
+
+        slider.addEventListener("input", () => 
+    {
+        distanceLabel.textContent = slider.value;
+        heightLabel.textContent = Math.round(200/slider.value);
+        box.style.width = 200/ slider.value + "px";
+        box.style.height = 200/ slider.value + "px";
+    });
+    </script>
+  </body>
+</html>
