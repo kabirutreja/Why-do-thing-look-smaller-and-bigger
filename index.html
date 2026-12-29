@@ -82,9 +82,6 @@
         <p>Light travels in straight lines as you may know</p>
         <p>Activity: Draw one line from your eye to the top of a box, and another to the bottom.</p>
         <p>Move the box away and watch the gap between both of the lines at a point in between.</p>
-
-
-
         <input type="range" id="eyeDistance" min="1" max="10" step="0.5" value="1">
         <svg viewBox="0 0 600 300" width="100%" style="background:#f4f4f4">
             <circle cx="20" cy="150" r="10"/>
@@ -115,8 +112,43 @@
                 glass.setAttribute("y2", 150 + height / 2);
                 label.textContent = Math.round(height);
             });
-}
-</script>
+            
+            
+        }
+        </script>
+            <h2>Let's suppose your friend walks away from you.</h2>
+            <p>Boxes are simple, but what about people? Imagine your friend standing 2 metres away, He waves at you, turns around and starts walking.</p>
+            <p>He is still 1.7 metres tall. Drag the slider and see what your eyes get.</p>
+            <input type="range" id="walk" min="2" max="20" step="0.5" value="2">
+            <svg viewBox="0 0 600 340" width="100%" style="background:#eef">
+                <line x1="0" y1="80" x2="600" y2="80" stroke="gray"/>
+                <g id="friend" transform="translate(300 320) scale(2.55)"
+                    stroke="black" stroke-width="4" fill="none">
+                    <circle cx="0" cy="-88" r="12"/>
+                    <path d="M0 -76 V-35 L-18 0 M0 -35 L18 0 M-22 -55 L0 -68 L22 -55"/>
+                </g>
+            </svg>
+
+            <p>He is <b><span id="walkLabel">2</span> metres</b> away and looks <b><span id="friendLabel">255</span> pixels</b> tall.</p>
+            <p>Look at his feet, as he walks away, they seem to climb up toward the gray line. That line is the <b>horizon</b>, and it sits at the height of your eyes.</p>
+
+        <script>
+        {
+  
+            const slider = document.getElementById("walk");
+            const friend = document.getElementById("friend");
+            const walkLabel = document.getElementById("walkLabel");
+            const friendLabel = document.getElementById("friendLabel");
+            slider.addEventListener("input", () => {
+            const d = Number(slider.value);
+            const size = 300 * 1.7 / d;    
+            const feet = 80 + 300 * 1.6 / d;
+            friend.setAttribute("transform",`translate(300 ${feet}) scale(${size / 100})`);
+            walkLabel.textContent = d;
+            friendLabel.textContent = Math.round(size);
+        })
+    }
+        </script>
 
   </body>
 </html>
